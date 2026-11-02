@@ -1,0 +1,48 @@
+:root {
+  --accent: #4263eb;
+  --accent-bg: #edf0ff;
+  --board-col: #f1f3f5;
+  --board-border: #e9ecef;
+  --board-surface: #ffffff;
+  --text-muted: #868e96;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+/* ---- kanban board (dnd-kit; no clean Mantine equivalent) ---- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(230px, 1fr));
+  gap: 12px;
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.col {
+  background: var(--board-col);
+  border: 1px solid var(--board-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 140px;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.col-body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 60px;
+}
+.col.drop-ok {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.col.drop-no { opacity: 0.4; }
+
+.kard { cursor: grab; transition: box-shadow 0.12s ease, transform 0.08s ease; }
+.kard:hover { box-shadow: 0 4px 14px rgba(16, 18, 26, 0.1); }
+.kard:active { cursor: grabbing; }
+.kard.dragging { opacity: 0.45; }
