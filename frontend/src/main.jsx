@@ -16,7 +16,7 @@ const qc = new QueryClient({
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <MantineProvider theme={theme}>
+    <MantineProvider theme={theme} defaultColorScheme="light">
       <QueryClientProvider client={qc}>
         <BrowserRouter>
           <AuthProvider>

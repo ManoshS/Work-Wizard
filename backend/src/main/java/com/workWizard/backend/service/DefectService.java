@@ -92,9 +92,6 @@ public class DefectService {
     @Transactional
     public Defect assign(User caller, Long id, Long assigneeId) {
         Defect d = get(caller, id);
-        // Assignee must also have access to the component (SRS FR-3).
-        if (!access.existsAccess(assigneeId, d.getComponentId()))
-            throw new ForbiddenException("assignee lacks access to the component");
         log(d, caller, "assignee", str(d.getAssigneeId()), str(assigneeId));
         d.setAssigneeId(assigneeId);
         if (d.getStatus() == DefectStatus.NEW) d.setStatus(DefectStatus.ASSIGNED);

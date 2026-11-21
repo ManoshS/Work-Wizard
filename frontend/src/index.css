@@ -1,20 +1,51 @@
-:root {
-  --accent: #4263eb;
-  --accent-bg: #edf0ff;
-  --board-col: #f1f3f5;
-  --board-border: #e9ecef;
+/* Board surfaces follow the Mantine color scheme so dark mode holds. */
+:root,
+[data-mantine-color-scheme='light'] {
+  --accent: #008c72;            /* teal.7 */
+  --accent-bg: #e3faf4;         /* teal.0 */
+  --board-col: #eef1f6;
+  --board-border: #dde3ec;
   --board-surface: #ffffff;
-  --text-muted: #868e96;
+  --text-muted: #6b7684;
+  --app-bg: #f4f6fb;
+  --app-glow-a: rgba(36, 64, 126, 0.06);   /* navy */
+  --app-glow-b: rgba(15, 188, 152, 0.05);  /* teal */
+}
+
+[data-mantine-color-scheme='dark'] {
+  --accent: #22c3a3;            /* teal.4 */
+  --accent-bg: rgba(34, 195, 163, 0.12);
+  --board-col: #141922;
+  --board-border: #232b38;
+  --board-surface: #1a212c;
+  --text-muted: #8b95a5;
+  --app-bg: #0f141c;
+  --app-glow-a: rgba(68, 101, 169, 0.14);
+  --app-glow-b: rgba(34, 195, 163, 0.08);
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; }
 
+/* Login split-screen: single column on mobile, brand + form at md+. */
+@media (min-width: 62em) {
+  .login-grid { grid-template-columns: 1.05fr 1fr !important; }
+}
+
+/* Atmospheric app background — faint twin radial glows, not a flat fill. */
+.app-bg {
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 620px at 12% -8%, var(--app-glow-a), transparent 60%),
+    radial-gradient(900px 560px at 108% 112%, var(--app-glow-b), transparent 55%),
+    var(--app-bg);
+}
+
 /* ---- kanban board (dnd-kit; no clean Mantine equivalent) ---- */
 .board {
   display: grid;
   grid-template-columns: repeat(6, minmax(230px, 1fr));
-  gap: 12px;
+  gap: 14px;
   align-items: start;
   overflow-x: auto;
   padding-bottom: 8px;
@@ -22,7 +53,7 @@ body { margin: 0; }
 .col {
   background: var(--board-col);
   border: 1px solid var(--board-border);
-  border-radius: 12px;
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   min-height: 140px;
@@ -42,7 +73,10 @@ body { margin: 0; }
 }
 .col.drop-no { opacity: 0.4; }
 
-.kard { cursor: grab; transition: box-shadow 0.12s ease, transform 0.08s ease; }
-.kard:hover { box-shadow: 0 4px 14px rgba(16, 18, 26, 0.1); }
+.kard { cursor: grab; transition: box-shadow 0.14s ease, transform 0.1s ease; }
+.kard:hover {
+  box-shadow: 0 6px 20px rgba(23, 51, 110, 0.12);
+  transform: translateY(-1px);
+}
 .kard:active { cursor: grabbing; }
 .kard.dragging { opacity: 0.45; }

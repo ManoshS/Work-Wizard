@@ -1,0 +1,28 @@
+# OS
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# IDE / editors
+.idea/
+.vscode/
+*.iml
+
+# Secrets / env
+.env
+**/.env
+*.local
+
+# Build output (also covered per-module, kept here as a safety net)
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Tooling scratch
+.playwright-mcp/
+.claude/
+
+# Loose artifacts that shouldn't be committed
+login.png
+docs.zip
+*.log

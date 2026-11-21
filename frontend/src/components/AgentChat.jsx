@@ -86,7 +86,7 @@ export default function AgentChat() {
             bottom: 24,
             right: 24,
             zIndex: 300,
-            boxShadow: '0 8px 24px rgba(79,70,229,0.4)',
+            boxShadow: '0 8px 24px rgba(23,51,110,0.4)',
           }}
         >
           <ChatGlyph size={26} />
@@ -118,12 +118,12 @@ export default function AgentChat() {
         justify="space-between"
         px="md"
         py="sm"
-        bg="indigo.6"
+        bg="navy.7"
         c="white"
         style={{ flexShrink: 0 }}
       >
         <Group gap="xs">
-          <ThemeIcon variant="white" color="indigo" radius="xl" size="md">
+          <ThemeIcon variant="white" color="navy" radius="xl" size="md">
             <ChatGlyph size={16} />
           </ThemeIcon>
           <div>
@@ -140,7 +140,7 @@ export default function AgentChat() {
         </ActionIcon>
       </Group>
 
-      <ScrollArea style={{ flex: 1 }} viewportRef={viewport} bg="gray.0" p="md">
+      <ScrollArea style={{ flex: 1 }} viewportRef={viewport} bg="var(--mantine-color-body)" p="md">
         <Stack gap="md">
           {messages.map((m, i) => (
             <Bubble key={i} message={m} />
@@ -156,7 +156,7 @@ export default function AgentChat() {
         </Stack>
       </ScrollArea>
 
-      <Box p="sm" style={{ flexShrink: 0, borderTop: '1px solid var(--mantine-color-gray-3)' }}>
+      <Box p="sm" style={{ flexShrink: 0, borderTop: '1px solid var(--mantine-color-default-border)' }}>
         <Group gap="xs" align="flex-end" wrap="nowrap">
           <Textarea
             placeholder="Ask the assistant to do something…"
@@ -194,7 +194,7 @@ function Bubble({ message }) {
         py={8}
         radius="lg"
         withBorder={!mine}
-        bg={mine ? 'indigo.6' : 'white'}
+        bg={mine ? 'navy.7' : 'var(--mantine-color-default)'}
         c={mine ? 'white' : undefined}
         style={{ maxWidth: '85%', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}
       >
@@ -216,7 +216,7 @@ function ToolCallChip({ action }) {
   const [show, setShow] = useState(false)
   const hasArgs = action.args && Object.keys(action.args).length > 0
   return (
-    <Paper withBorder radius="md" p={6} bg="white">
+    <Paper withBorder radius="md" p={6} bg="var(--mantine-color-body)">
       <Group gap="xs" wrap="nowrap" justify="space-between">
         <Group gap={6} wrap="nowrap" style={{ minWidth: 0 }}>
           <Badge

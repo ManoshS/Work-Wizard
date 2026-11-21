@@ -29,7 +29,7 @@ export default function DefectCard({ defect }) {
       </Text>
       <Group justify="space-between" align="center">
         <PriorityBadge priority={defect.priority} />
-        <Avatar size="sm" radius="xl" color={defect.assigneeId ? 'indigo' : 'gray'}>
+        <Avatar size="sm" radius="xl" color={defect.assigneeId ? 'navy' : 'gray'}>
           {defect.assigneeId ? `#${defect.assigneeId}` : '–'}
         </Avatar>
       </Group>
