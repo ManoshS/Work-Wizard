@@ -51,7 +51,7 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (users.existsByRole(Role.ADMIN)) return;
+        if (users.existsByRole(Role.ADMIN) || users.existsByEmail(adminEmail)) return;
 
         // --- Users ---
         User admin   = user(adminUser,  adminEmail,              adminPass, Role.ADMIN);
